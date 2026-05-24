@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/btnBackConv"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="8dp"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="@color/textSecondary"
+            android:contentDescription="Back"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:text="// number system converter"
+            android:textColor="@color/copper"
+            android:textSize="13sp"/>
+    </LinearLayout>
+
+    <!-- Input card -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:fontFamily="monospace"
+        android:text="// source base"
+        android:textColor="@color/textSecondary"
+        android:textSize="11sp"/>
+
+    <androidx.appcompat.widget.AppCompatSpinner
+        android:id="@+id/spBaseConv"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/card_border"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="monospace"
+        android:text="// enter value"
+        android:textColor="@color/textSecondary"
+        android:textSize="11sp"/>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        app:boxStrokeColor="@color/copper"
+        app:boxStrokeWidth="1dp"
+        app:hintTextColor="@color/textSecondary">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:hint="enter number"
+            android:inputType="text"
+            android:textColor="@color/textPrimary"
+            android:textColorHint="@color/textSecondary"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Convert button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnConvert"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/copperDark"
+        android:fontFamily="monospace"
+        android:text="= CONVERT"
+        android:textAllCaps="true"
+        android:textColor="@color/background"
+        android:textSize="14sp"/>
+
+    <!-- Results -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="monospace"
+        android:text="// results"
+        android:textColor="@color/textSecondary"
+        android:textSize="11sp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <!-- Decimal -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardDecimal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp"
+            app:contentPaddingTop="10dp"
+            app:contentPaddingBottom="10dp"
+            app:contentPaddingLeft="12dp"
+            app:contentPaddingRight="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="DEC"
+                    android:textColor="#E8EDF5"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/tvDecimal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textColor="#E8EDF5"
+                    android:textSize="13sp"
+                    android:textAlignment="viewEnd"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Binary -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardBinary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp"
+            app:contentPaddingTop="10dp"
+            app:contentPaddingBottom="10dp"
+            app:contentPaddingLeft="12dp"
+            app:contentPaddingRight="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="BIN"
+                    android:textColor="@color/resultBinary"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/tvBinary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textColor="@color/resultBinary"
+                    android:textSize="13sp"
+                    android:textAlignment="viewEnd"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Octal -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardOctal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp"
+            app:contentPaddingTop="10dp"
+            app:contentPaddingBottom="10dp"
+            app:contentPaddingLeft="12dp"
+            app:contentPaddingRight="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="OCT"
+                    android:textColor="@color/resultOctal"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/tvOctal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textColor="@color/resultOctal"
+                    android:textSize="13sp"
+                    android:textAlignment="viewEnd"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Hex -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardHex"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp"
+            app:contentPaddingTop="10dp"
+            app:contentPaddingBottom="10dp"
+            app:contentPaddingLeft="12dp"
+            app:contentPaddingRight="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="HEX"
+                    android:textColor="@color/resultHex"
+                    android:textSize="11sp"/>
+                <TextView
+                    android:id="@+id/tvHex"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="—"
+                    android:textColor="@color/resultHex"
+                    android:textSize="13sp"
+                    android:textAlignment="viewEnd"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tilOperand"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+    app:boxStrokeColor="@color/cyan"
+    app:boxStrokeWidth="1dp"
+    app:hintTextColor="@color/textSecondary">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etOperand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:inputType="text"
+        android:textColor="@color/textPrimary"
+        android:textColorHint="@color/textSecondary"/>
+
+</com.google.android.material.textfield.TextInputLayout>

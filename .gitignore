@@ -1,0 +1,57 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Built artifacts
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Logs & traces
+*.log
+*.hprof
+*.trace
+
+# IDE
+.idea/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Security
+*.jks
+*.keystore
+
+# Misc
+*.bak
+*.orig
+*.tmp
+*.pid
+release/
+
+# opencode
+.opencode/
+.agents
+opencode.json

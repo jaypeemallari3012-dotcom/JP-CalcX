@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/btnBackCalc"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="8dp"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="@color/textSecondary"
+            android:contentDescription="Back"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:text="// arithmetic calculator"
+            android:textColor="@color/cyan"
+            android:textSize="13sp"/>
+
+        <TextView
+            android:id="@+id/tvBaseIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:background="@color/surfaceVariant"
+            android:fontFamily="monospace"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:text="DEC"
+            android:textColor="@color/copper"
+            android:textSize="11sp"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Terminal result display -->
+            <TextView
+                android:id="@+id/tvCalcResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="#06080F"
+                android:fontFamily="monospace"
+                android:gravity="end"
+                android:minHeight="72dp"
+                android:padding="16dp"
+                android:text="Result:"
+                android:textColor="@color/cyan"
+                android:textSize="14sp"
+                android:textIsSelectable="true"/>
+
+            <!-- Base selector -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="monospace"
+                android:text="// number base"
+                android:textColor="@color/textSecondary"
+                android:textSize="11sp"/>
+
+            <androidx.appcompat.widget.AppCompatSpinner
+                android:id="@+id/spBaseCalc"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/card_border"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"/>
+
+            <!-- Operation selector -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="monospace"
+                android:text="// operation"
+                android:textColor="@color/textSecondary"
+                android:textSize="11sp"/>
+
+            <androidx.appcompat.widget.AppCompatSpinner
+                android:id="@+id/spOperation"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/card_border"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"/>
+
+            <!-- Operands -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="monospace"
+                android:text="// operands"
+                android:textColor="@color/textSecondary"
+                android:textSize="11sp"/>
+
+            <LinearLayout
+                android:id="@+id/operandsLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical">
+
+                <!-- Initial Operand #1 -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOperand_0"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/cyan"
+                    app:boxStrokeWidth="1dp"
+                    app:hintTextColor="@color/textSecondary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOperand_0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:inputType="text"
+                        android:textColor="@color/textPrimary"
+                        android:textColorHint="@color/textSecondary"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Initial Operand #2 -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilOperand_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/cyan"
+                    app:boxStrokeWidth="1dp"
+                    app:hintTextColor="@color/textSecondary">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etOperand_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:inputType="text"
+                        android:textColor="@color/textPrimary"
+                        android:textColorHint="@color/textSecondary"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Add/Remove operand buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAddOperand"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="monospace"
+                    android:text="+ add operand"
+                    android:textAllCaps="false"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="12sp"
+                    android:gravity="start"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRemoveOperand"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="× remove operand"
+                    android:textAllCaps="false"
+                    android:textColor="#EF4444"
+                    android:textSize="12sp"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+
+            <!-- Calculate button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCalculate"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="4dp"
+                android:backgroundTint="@color/cyanDark"
+                android:fontFamily="monospace"
+                android:text="= CALCULATE"
+                android:textAllCaps="true"
+                android:textColor="@color/background"
+                android:textSize="14sp"/>
+
+            <!-- History -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"
+                android:fontFamily="monospace"
+                android:text="// history"
+                android:textColor="@color/textSecondary"
+                android:textSize="11sp"/>
+
+            <TextView
+                android:id="@+id/tvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="4dp"
+                android:text=""
+                android:textColor="@color/textSecondary"
+                android:textSize="11sp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

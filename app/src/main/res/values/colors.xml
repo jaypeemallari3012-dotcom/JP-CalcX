@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#0A0E1A</color>
+    <color name="surface">#111827</color>
+    <color name="surfaceVariant">#1E293B</color>
+    <color name="copper">#D4A574</color>
+    <color name="copperDark">#A67B4F</color>
+    <color name="cyan">#4AE0E0</color>
+    <color name="cyanDark">#2BA8A8</color>
+    <color name="textPrimary">#E8EDF5</color>
+    <color name="textSecondary">#8892B0</color>
+    <color name="gridLines">#1A2540</color>
+    <color name="success">#34D399</color>
+    <color name="error">#EF4444</color>
+    <color name="resultBinary">#5EE0A0</color>
+    <color name="resultOctal">#4AE0E0</color>
+    <color name="resultHex">#D4A574</color>
+</resources>
